@@ -1,6 +1,7 @@
 """Application settings loaded from environment variables."""
 import logging
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Never allow the shipped default signing key in a production deployment.
@@ -18,6 +19,16 @@ class Settings(BaseSettings):
 
     # Database
     database_url: str = "postgresql+psycopg://edumind:edumind@localhost:5432/edumind"
+
+    @field_validator("database_url")
+    @classmethod
+    def _use_psycopg3_driver(cls, value: str) -> str:
+        # Neon/Vercel provide postgres:// or postgresql:// URLs; SQLAlchemy would
+        # pick psycopg2 for those, but only psycopg 3 is installed.
+        for prefix in ("postgresql://", "postgres://"):
+            if value.startswith(prefix):
+                return "postgresql+psycopg://" + value[len(prefix):]
+        return value
 
     # Security
     secret_key: str = "change-me-in-production"

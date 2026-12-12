@@ -51,7 +51,8 @@ class EmptyFile(IngestionError):
 
 def storage_dir() -> Path:
     """Document storage root (created on demand, outside the repo tree)."""
-    root = Path(os.environ.get("EDUMIND_STORAGE_ROOT", "/home/z/my-project/edumind/storage"))
+    default_root = "/tmp/edumind/storage" if os.environ.get("VERCEL") else "/home/z/my-project/edumind/storage"
+    root = Path(os.environ.get("EDUMIND_STORAGE_ROOT", default_root))
     (root / "documents").mkdir(parents=True, exist_ok=True)
     return root / "documents"
 

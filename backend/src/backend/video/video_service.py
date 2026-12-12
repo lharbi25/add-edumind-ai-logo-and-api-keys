@@ -65,9 +65,8 @@ class SessionNotFound(VideoError):
 
 
 def storage_root() -> Path:
-    root = Path(
-        os.environ.get("EDUMIND_STORAGE_ROOT", "/home/z/my-project/edumind/storage")
-    )
+    default_root = "/tmp/edumind/storage" if os.environ.get("VERCEL") else "/home/z/my-project/edumind/storage"
+    root = Path(os.environ.get("EDUMIND_STORAGE_ROOT", default_root))
     (root / "videos").mkdir(parents=True, exist_ok=True)
     (root / "evidence").mkdir(parents=True, exist_ok=True)
     return root
