@@ -1,0 +1,11 @@
+Criterion,Weight,Member 1,Member 2,Member 3,Notes
+Complete project from shared baseline,Required,Complete (Block 0-3),Not started,Not started,All members must develop the full project independently.
+Frontend Angular 18 + Tailwind,High,Blocks 0-3 complete,Not started,Not started,Admin rooms/exams + plan viewer + 5 Playwright E2E.
+Backend FastAPI + PostgreSQL,High,Blocks 0-3 complete,Not started,Not started,Rooms/bookings/exams/allocation + orchestrator APIs.
+Agentic orchestrator + 4 agents,High,Blocks 0-3 complete,Not started,Not started,Visible plan; 4 agents; approval gate; full trace.
+Z.ai integration + offline fallback,High,Blocks 0-3 complete,Not started,Not started,Validated model output + deterministic offline substitute.
+Ollama Cloud integration,Medium,Verified live,Not started,Not started,glm-5.3-flash verified; connectivity script + 4 live tests; offline remains default.
+Proctoring privacy compliance,High,Complete (review console + privacy tests),Not started,Not started,Non-biometric signals only; human review mandatory; no sanction route; 14 privacy tests.
+Testing and demo readiness,Medium,Blocks 0-3 passing,Not started,Not started,113 backend + 25 frontend + 11 Playwright tests passing; single-command startup.
+Security and secrets,High,Scanned clean,Not started,Not started,Tool allowlist; no model-generated code or SQL executed.
+Documentation,Medium,Complete,In progress,In progress,API contract v1 + reuse register Blocks 0-3 + traceability completion status.

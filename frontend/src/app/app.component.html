@@ -1,0 +1,21 @@
+<app-navigation></app-navigation>
+
+@if (auth.isAuthenticated()) {
+  <div class="app-bg flex min-h-screen flex-col lg:pl-72">
+    <main class="flex-1">
+      <router-outlet></router-outlet>
+    </main>
+    <footer class="border-t border-ink-200/60 bg-white/60 backdrop-blur">
+      <div class="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-2 px-6 py-4 text-xs text-ink-400 sm:flex-row">
+        <div class="flex items-center gap-2">
+          <span class="font-semibold text-ink-700">EduMind AI</span>
+          <span class="text-ink-300">·</span>
+          <span>Plateforme de gestion d'examens assistée par IA</span>
+        </div>
+        <span>© {{ year }} — Démonstration</span>
+      </div>
+    </footer>
+  </div>
+} @else {
+  <router-outlet></router-outlet>
+}
