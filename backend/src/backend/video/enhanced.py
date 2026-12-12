@@ -6,6 +6,7 @@ are carried in event metadata only; the detector field remains an allowed
 indicator (`place_occlusion`) so no new automatic verdict category exists.
 """
 import os
+import time
 from typing import Dict, List, Optional
 
 import cv2
@@ -91,12 +92,27 @@ def analyse_video_enhanced(
     last_motion_at = 0.0
     absence_since: Optional[float] = None
 
+    max_width = int(os.environ.get("EDUMIND_ANALYSIS_MAX_WIDTH", "640"))
+    time_budget = float(os.environ.get("EDUMIND_ANALYSIS_TIME_BUDGET", "40"))
+    started_at = time.monotonic()
+
     frame_index = 0
     while frame_index < max_frames:
+        if frame_index % sample != 0:
+            # grab() skips colour conversion for frames that are not analysed
+            if not capture.grab():
+                break
+            frame_index += 1
+            continue
         retrieved, frame = capture.read()
         if not retrieved:
             break
-        if frame_index % sample == 0:
+        if time.monotonic() - started_at > time_budget:
+            break
+        if frame.shape[1] > max_width:
+            scale = max_width / frame.shape[1]
+            frame = cv2.resize(frame, (max_width, int(frame.shape[0] * scale)), interpolation=cv2.INTER_AREA)
+        if True:
             seconds = frame_index / fps
             gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 

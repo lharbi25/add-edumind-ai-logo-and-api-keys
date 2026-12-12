@@ -564,6 +564,12 @@ export class ProctoringConsoleComponent implements OnInit, OnDestroy {
       this.videoError.set('Aucune session de surveillance disponible pour le dépôt.');
       return;
     }
+    // Vercel serverless functions reject request bodies over 4.5 MB.
+    const maxOnlineBytes = 4 * 1024 * 1024;
+    if (file.size > maxOnlineBytes) {
+      this.videoError.set('Vidéo trop volumineuse pour la version en ligne (4 Mo max). Compressez-la ou envoyez un extrait plus court.');
+      return;
+    }
     this.uploading.set(true);
     this.videoError.set('');
     this.videoService.upload(session.id, file).subscribe({
@@ -578,7 +584,8 @@ export class ProctoringConsoleComponent implements OnInit, OnDestroy {
         const code = err?.error?.error?.code;
         this.videoError.set(
           code === 'VIDEO_TYPE_NOT_ALLOWED' ? 'Format vidéo non autorisé.'
-            : code === 'VIDEO_TOO_LARGE' ? 'Vidéo trop volumineuse (200 Mo max).'
+            : code === 'VIDEO_TOO_LARGE' || err?.status === 413 ? 'Vidéo trop volumineuse (4 Mo max en ligne).'
+            : err?.status === 504 ? "L'analyse a pris trop de temps. Essayez une vidéo plus courte."
             : 'Le dépôt a échoué.'
         );
       },
