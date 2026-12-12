@@ -1,5 +1,5 @@
 /* Admin dashboard shell with links to the management pages. */
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
@@ -9,7 +9,16 @@ import { AuthService } from '../../core/services/auth.service';
   standalone: true,
   imports: [CommonModule, RouterModule],
   template: `
-    <div class="page-wrap">
+    @if (childActive()) {
+      <div class="page-wrap !pb-0">
+        <a routerLink="/admin" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-600 transition hover:text-brand-700">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" /></svg>
+          Retour au tableau de bord
+        </a>
+      </div>
+    }
+
+    <div class="page-wrap" [hidden]="childActive()">
       <div class="page-header">
         <div>
           <p class="eyebrow">Administration</p>
@@ -78,10 +87,16 @@ import { AuthService } from '../../core/services/auth.service';
       </a>
     </div>
 
-    <router-outlet></router-outlet>
+    <router-outlet (activate)="onChildActivate()" (deactivate)="childActive.set(false)"></router-outlet>
   `,
 })
 export class AdminDashboardComponent {
   private authService = inject(AuthService);
   user = this.authService.user;
+  childActive = signal(false);
+
+  onChildActivate(): void {
+    this.childActive.set(true);
+    window.scrollTo({ top: 0 });
+  }
 }
